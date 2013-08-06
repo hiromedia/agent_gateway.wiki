@@ -7,7 +7,7 @@ what's easier than a RESTful API ?
 
 #### Start method
 
-So in order to start a bidder we need to invoke the start method :
+So in order to start a bidder we need to invoke  start for a given bidder :
 
 $ curl "127.0.0.1:8080/v1/agents/superbidder/start?
 executable=bidding_agent_usmc_ex&a=nemi:saturno&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json" 
@@ -38,6 +38,22 @@ If you paid attention you'll notice that for each (key,value) pair at the query 
 
 * You can pass as many parameters as you like to your bidder, you only need to add them to the querystring
 * Every parameter at bidder needs to be parsed like -param value. Since RTBKit uses boost::program_options this is free.  
+
+Finally :
+
+`
+-d @/home/nemi/workspace/rtb/doc/stacks/rtbkit/modules/agent_configuration/config_test.js
+`
+
+and
+
+`
+-H "Content-Type: application/json
+`
+
+This -d param tells curl to to append the data at file config_test.js to the request body and the -H adds
+the jsoncontent type header. This is important because we need to tell bottle, which is the underlying
+microweb framework that the body is json so he can parse it.
 
 ### TODO
 
