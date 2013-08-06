@@ -35,7 +35,7 @@ If you paid attention you'll notice that for each (key,value) pair at the query 
 -key value to the command line. This has some consequences :
 
 * You can pass as many parameters as you like to your bidder, you only need to add them to the querystring
-* Every parameter of the bidder needs to looke like -param value. Sine RTBKit uses boost::program_options this is free.  
+* Every parameter at bidder needs to be parsed like -param value. Since RTBKit uses boost::program_options this is free.  
 
 ### TODO
 
