@@ -3,6 +3,7 @@ and provides a RESTFul API that masks and extends the later's functionality. It'
 motivation is to provide an easy way to start and stop bidders through a web app. So, 
 what's easier than a RESTful API ?
 
+
 ### TODO
 
 * Check if there are issues on the body when bottle parses json that contains escaped characters for regular expressions
