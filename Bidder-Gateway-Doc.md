@@ -15,19 +15,17 @@ executable=bidding_agent_usmc_ex&a=nemi:saturno&B=/home/nemi/workspace/rtb/rtbki
 Let's take a closer look:
 
 `
-
 127.0.0.1:8080/v1/agents/superbidder/start
-
 `
 
 This means that we are starting a bidder and naming it superbidder, that is the name we'll use
 from now on to refer to that specific bidder.
 
 `
-
 ?executable=bidding_agent_usmc_ex&a=nemi:saturno&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
-
 `
+
+
 
 ### TODO
 
