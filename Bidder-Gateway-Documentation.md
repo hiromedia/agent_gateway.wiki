@@ -5,7 +5,9 @@ what's easier than a RESTful API ?
 
 ### Extended API 
 
-So in order to satrt a bidder we need to invoke the start method :
+#### Start method
+
+So in order to start a bidder we need to invoke the start method :
 
 $ curl "127.0.0.1:8080/v1/agents/superbidder/start?
 executable=bidding_agent_usmc_ex&a=nemi:saturno&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json" 
