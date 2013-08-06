@@ -10,7 +10,7 @@ what's easier than a RESTful API ?
 So in order to start a bidder we need to invoke  start for a given bidder :
 
 $ curl "127.0.0.1:8080/v1/agents/superbidder/start?
-executable=bidding_agent_usmc_ex&a=nemi:saturno&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json" 
+executable=bidding_agent_ex&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json" 
 -d @/home/nemi/workspace/rtb/doc/stacks/rtbkit/modules/agent_configuration/config_test.js 
 -H "Content-Type: application/json"
 
@@ -24,13 +24,13 @@ This means that we are starting a bidder and naming it superbidder, that is the 
 from now on to refer to that specific bidder.
 
 `
-?executable=bidding_agent_usmc_ex&a=nemi:saturno&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
+?executable=bidding_agent_exB=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
 `
 This is the query string part of the request and it basically states which executable file to run and
 what parameters to use. So this would end up executing this :
 
 `
-$ ./bidding_agent -a nemi:saturno -B /home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
+$ ./bidding_agent -B /home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
 ` 
 
 If you paid attention you'll notice that for each (key,value) pair at the query string we appended
