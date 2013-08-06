@@ -24,8 +24,18 @@ from now on to refer to that specific bidder.
 `
 ?executable=bidding_agent_usmc_ex&a=nemi:saturno&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
 `
+This is the query string part of the request and it basically states which executable file to run and
+what parameters to use. So this would end up executing this :
 
+`
+$ ./bidding_agent -a nemi:saturno -B /home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
+` 
 
+If you paid attention you'll notice that for each (key,value) pair at the query string we appended
+-key value to the command line. This has some consequences :
+
+* You can pass as many parameters as you like to your bidder, you only need to add them to the querystring
+* Every parameter of the bidder needs to looke like -param value. Sine RTBKit uses boost::program_options this is free.  
 
 ### TODO
 
