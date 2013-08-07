@@ -182,6 +182,11 @@ So, you might be wondering what this config_test.js has. It's the bidder configu
 }
 ```
  
+**Pay attention** : The only contract between the gateway and the bidder is that the executed bidder
+**MUST** provide a -f option as a CLI parameter that takes the name of a file with the json 
+configuration. This is because when you request a 'bidder start' the gateway will save the json
+body into a file in the .config directory and the call the bidder with -f .config/bidder_conf.json.
+This way the bidder configuration is made available to the bidder. 
 
 ### TODO
 
