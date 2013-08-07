@@ -74,10 +74,12 @@ So lets talk about this :
 
 So in order to start a bidder we need to invoke  start for a given bidder :
 
+```bash
 $ curl "127.0.0.1:8080/v1/agents/superbidder/start?
 executable=bidding_agent_ex&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json" 
 -d @/home/nemi/workspace/rtb/doc/stacks/rtbkit/modules/agent_configuration/config_test.js 
 -H "Content-Type: application/json"
+```
 
 Let's take a closer look:
 
