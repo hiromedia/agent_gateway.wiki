@@ -309,8 +309,8 @@ and got redirected to :
 #### Redirect callback list
 
 * /v1/agents (GET)
-* /v1/agents/<name>/config (POST/GET)
-* /v1/agents/<name>/heartbeat (POST)
+* /v1/agents/\<name\>/config (POST/GET)
+* /v1/agents/\<name\>/heartbeat (POST)
 * /v1/agents/all (GET)
 
 ### TODO
