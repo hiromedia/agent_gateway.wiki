@@ -9,9 +9,19 @@ what's easier than a RESTful API ?
 * Bottle 0.11 - http://bottlepy.org
 * RTBkit http://rtbkit.org/
 
-### Notes
+### Run it!
 
-The following documentation assumes that you have RTBKit demo up and running
+The following documentation assumes that you have RTBKit demo up and running.
+The first thing you need to do is to configure some paths, IPs and ports. So
+open the sample.config file :
+
+```
+[global]
+AGENT_CONFIG_SERVER=http://127.0.0.1:9986
+GATEWAY_IP=192.168.10.152
+GATEWAY_PORT=8080
+BASE_PATH=/home/nemi/workspace/rtb/rtbkit
+```
 ### Extended API 
 
 #### Start method
