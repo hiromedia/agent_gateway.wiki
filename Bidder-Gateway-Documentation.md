@@ -130,9 +130,9 @@ the jsoncontent type header. This is important because we need to tell bottle, w
 microweb framework, that the body is in json format so he can parse it.
 
 So, you might be wondering what this config_test.js has. It's the bidder configuration, ie :
-```javasript
+```json
 {
-    "account": ["nemi","ui"],
+    "account": ["nemi","saturno"],
     "bidControl" : {
          "fixedBidCpmInMicros" : 5,
          "type" : "RELAY"
@@ -145,20 +145,6 @@ So, you might be wondering what this config_test.js has. It's the bidder configu
         "channels": {
             "include": ["tech", "men", "guns"],
             "exclude": ["porn"],
-            "applyToExchanges": {
-                "include" : ["rubicon"]
-            }
-        },
-        "languageFilter": {
-            "include": ["en","es_"],
-            "exclude": [],
-            "applyToExchanges": {
-                "include" : ["rubicon"]
-            }
-        },
-        "locationFilter": {
-            "include": ["argentina"],
-            "exclude": ["ia$"],
             "applyToExchanges": {
                 "include" : ["rubicon"]
             }
@@ -176,9 +162,6 @@ So, you might be wondering what this config_test.js has. It's the bidder configu
             }
         }
     },
-    "hourOfWeekFilter":{
-        "hourlyBitmapSundayMidnightUtc":     "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
-    },
     "bidProbability": 0.1,
     "maxInFlight": 10,
     "minTimeAvailableMs": 50,
@@ -195,21 +178,7 @@ So, you might be wondering what this config_test.js has. It's the bidder configu
                 "size_id": 33
             }
         }
-    },
-    {
-        "id": 2,
-        "name": "creativo2",
-        "width": 600,
-        "height": 800,
-        "providerConfig": {
-            "rubicon": {
-                "attributes": ["alcohol"],
-                "markup": "<tag saraza />",
-                "size_id": 34
-            }
-        }
-    }
-    ]
+    }]
 }
 ```
  
