@@ -68,9 +68,11 @@ So lets talk about this :
 * .bidders is a hidden directory that contains a pickle file for each started bidder (we'll get to that later)
 * .config is a hidden directory that contains a json file with the bidder's configuration (we'll get to that later too)
  
+***
+
 ### Extended API 
 
-#### Start method
+#### Start callback : /v1/agents/<bidder>/start
 
 So in order to start a bidder we need to invoke  start for a given bidder :
 
