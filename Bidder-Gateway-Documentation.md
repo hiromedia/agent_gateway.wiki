@@ -294,17 +294,24 @@ curl -L -v 127.0.0.1:8080/v1/agents/superbidder/config
 * Closing connection #0
 ```
 
-So as you can see yo requested :
+So as you can see you requested :
 
 ```
-127.0.0.1:8080/v1/agents/supperbidder/config
+127.0.0.1:8080/v1/agents/superbidder/config
 ```
 
 and got redirected to :
 
 ```
-127.0.0.1:9986/v1/agents/supperbidder_1234/config
+127.0.0.1:9986/v1/agents/superbidder_1234/config
 ```
+
+#### ACG redirect callback list
+
+* /v1/agents (GET)
+* /v1/agents/<name>/config (POST/GET)
+* /v1/agents/<name>/heartbeat (POST)
+* /v1/agents/all (GET)
 
 ### TODO
 
