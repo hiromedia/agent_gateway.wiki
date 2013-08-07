@@ -199,6 +199,8 @@ The reason for nohupping is that in case the bidder gateway crashes we still wan
 running. And that takes me to the bidder gateway crash resistant feature.
 
 #####You shall not craaaaash!
+Or maybe you shall . But if the gateway crashes you will be able to relaunch it and not loose
+all the information related to the bidders you previously launched
 
 ### TODO
 
