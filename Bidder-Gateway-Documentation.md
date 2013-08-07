@@ -72,7 +72,7 @@ So lets talk about this :
 
 ### Extended API 
 
-#### Start callback : /v1/agents/\<bidder\>/start
+#### Start callback : /v1/agents/\<bidder\>/start (POST)
 
 So in order to start a bidder we need to invoke  start for a given bidder :
 
@@ -206,7 +206,7 @@ all the information related to the bidders you previously launched. What happens
 start a bidder is that all the info including the process id are pickled (check out python pickle) 
 in the .bidders directory so that when restarted you can get all that info.
 
-#### Stop callback : /v1/agents/\<bidder\>/stop
+#### Stop callback : /v1/agents/\<bidder\>/stop (POST)
 
 To stop a bidder we need to invoke the stop callback
 
@@ -220,7 +220,7 @@ the sends the signal to the bidder like this :
 $ kill -2 1234
 ```
 
-#### Status callback : /v1/agents/\<bidder\>/status
+#### Status callback : /v1/agents/\<bidder\>/status (GET)
 
 If you want to retrieve the status of a given agent :
 
@@ -306,7 +306,7 @@ and got redirected to :
 127.0.0.1:9986/v1/agents/superbidder_1234/config
 ```
 
-#### ACG redirect callback list
+#### Redirect callback list
 
 * /v1/agents (GET)
 * /v1/agents/<name>/config (POST/GET)
@@ -316,6 +316,7 @@ and got redirected to :
 ### TODO
 
 * Document result codes
+* Troubleshooting guide
 * Check if there are issues on the body when bottle parses json that contains escaped characters for regular expressions
 * Check if processes are alive at regular intervals and cleanup otherwise
 * Integrate against wsgi so that the app can be used through a wsgi server
