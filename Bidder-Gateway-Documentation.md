@@ -23,6 +23,12 @@ GATEWAY_PORT=8080
 BASE_PATH=/home/nemi/workspace/rtb/rtbkit
 ```
 
+Time to run :
+
+```bash
+$ cd path/to/biddergateway/
+$ ./bidder_gateway.py sample.config
+```
 * AGENT_CONFIG_SERVER is where RTBKit's agent configuration service listens to http requests
 * GATEWAY_IP is the ip we are binding to
 * GATEWAY_PORT is the port we are binding to
