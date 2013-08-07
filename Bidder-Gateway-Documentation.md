@@ -92,8 +92,8 @@ from now on to refer to that specific bidder. If you did your homework you know 
 start a bidder, it sends it's configuration to the agent configuration service, and the later
 saves the configuration under agents/[bidder_name]_[process_id]. Well the bidder gateway 
 abstracts you from that. If you named it supperbidder you'll be able to access to it's configuration
-using that exact name. The only thing you need to do is to add the N key to the querystring
-and set it to the same name of the bidder you are starting.
+using that exact name. **The only thing you need to do is to add the N key to the querystring**
+**and set it to the same name of the bidder you are starting.**
 
 `
 ?executable=bidding_agent_exB=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
