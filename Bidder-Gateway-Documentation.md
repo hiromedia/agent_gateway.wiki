@@ -195,9 +195,9 @@ This way the bidder configuration is made available to the bidder. The second th
 pid:1234
 ```
 
-Where 1234 is the process id.
+Where 1234 is the process id. This way the gateway can get the bidder pid and map it internally.
 
-So this is what is actually executed :
+This is what is actually executed :
 
 ```bash
 $ nohup ./bidding_agent_ex -N superbidder -B /path/to/rtbkit/sample.bootstrap.json -f .config/bidder_conf.json \
