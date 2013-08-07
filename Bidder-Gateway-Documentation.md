@@ -219,9 +219,18 @@ the sends the signal to the bidder like this :
 ```bash
 $ kill -2 1234
 ```
- 
+
+#### Status callback : /v1/agents/<bidder>/status
+
+If you want to retrieve the status of a given agent :
+
+```bash
+$ curl "127.0.0.1:8080/v1/agents/supperbidder/status"
+```
+
 ### TODO
 
+* Document result codes
 * Check if there are issues on the body when bottle parses json that contains escaped characters for regular expressions
 * Check if processes are alive at regular intervals and cleanup otherwise
 * Integrate against wsgi so that the app can be used through a wsgi server
