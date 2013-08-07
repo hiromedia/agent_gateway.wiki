@@ -230,7 +230,69 @@ $ curl "127.0.0.1:8080/v1/agents/supperbidder/status"
 **TODO:** the gateway should check if the pid actually exists and clean up otherwise. For now we just 
 check if the name is in the internal map.
 
+***
 
+### Agent Configuration Service (AGS) API redirects
+
+As the header says, for all the AGS callbacks you get a 302 response with the url transformed into 
+the RTBKit's internal name representation. Ie:
+
+```bash
+curl -L -v 127.0.0.1:8080/v1/agents/superbidder/config
+* About to connect() to 127.0.0.1 port 8080 (#0)
+*   Trying 127.0.0.1...
+* connected
+* Connected to 127.0.0.1 (127.0.0.1) port 8080 (#0)
+> GET /v1/agents/superbidder/config HTTP/1.1
+> User-Agent: curl/7.27.0-DEV
+> Host: 127.0.0.1:8080
+> Accept: */*
+> 
+* HTTP 1.0, assume close after body
+< HTTP/1.0 302 Found
+< Date: Wed, 07 Aug 2013 17:20:06 GMT
+< Server: WSGIServer/0.1 Python/2.7.3
+< Content-Length: 0
+< Location: http://127.0.0.1:9986/v1/agents/superbidder_1234/config
+< Content-Type: text/html; charset=UTF-8
+< 
+* Closing connection #0
+* Issue another request to this URL: 'http://127.0.0.1:9986/v1/agents/superbidder_1234/config'
+* About to connect() to 127.0.0.1 port 9986 (#0)
+*   Trying 127.0.0.1...
+* connected
+* Connected to 127.0.0.1 (127.0.0.1) port 9986 (#0)
+> GET /v1/agents/superbidder_1234/config HTTP/1.0
+> User-Agent: curl/7.27.0-DEV
+> Host: 127.0.0.1:9986
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Content-Type: application/json
+< Content-Length: 2431
+< Connection: Keep-Alive
+< 
+{
+   "account" : [ "parent", "child" ],
+   "augmentations" : {
+      "frequency-cap-ex" : {
+         "config" : {
+            "maxPerDay" : 6
+         },
+         "filters" : {
+            "exclude" : [],
+            "include" : [ "pass-frequency-cap-ex" ]
+         },
+         "required" : true
+      }
+   }
+
+... more config ...
+
+}
+* Connection #0 to host 127.0.0.1 left intact
+* Closing connection #0
+```
 ### TODO
 
 * Document result codes
