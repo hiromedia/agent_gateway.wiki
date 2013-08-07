@@ -184,7 +184,7 @@ So, you might be wondering what this config_test.js has. It's the bidder configu
 }
 ```
  
-**Pay attention** : The only contract between the gateway and the bidder is that the executed bidder
+**Pay attention** : The only protocol between the gateway and the bidder is that the executed bidder
 **MUST** provide a -f option as a CLI parameter that takes the name of a file with the json 
 configuration. This is because when you request a 'bidder start' the gateway will save the json
 body into a file in the .config directory and the call the bidder with -f .config/bidder_conf.json.
@@ -206,6 +206,20 @@ all the information related to the bidders you previously launched. What happens
 start a bidder is that all the info including the process id are pickled (check out python pickle) 
 in the .bidders directory so that when restarted you can get all that info.
 
+#### Stop callback : /v1/agents/\<bidder\>/stop
+
+To stop a bidder we need to invoke the stop callback
+
+```bash
+$ curl "127.0.0.1:8080/v1/agents/superbidder/stop?signal=2"
+```
+What happens behind is that the gateway maps the name to a process id, let's say 1234, and
+the sends the signal to the bidder like this :
+
+```bash
+$ kill -2 1234
+```
+ 
 ### TODO
 
 * Check if there are issues on the body when bottle parses json that contains escaped characters for regular expressions
