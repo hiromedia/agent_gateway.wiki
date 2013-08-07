@@ -76,7 +76,7 @@ So in order to start a bidder we need to invoke  start for a given bidder :
 
 ```bash
 $ curl "127.0.0.1:8080/v1/agents/superbidder/start?
-executable=bidding_agent_ex&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json" 
+executable=bidding_agent_ex&N=supperbidder&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json" 
 -d @/home/nemi/workspace/rtb/doc/stacks/rtbkit/modules/agent_configuration/config_test.js 
 -H "Content-Type: application/json"
 ```
@@ -88,7 +88,11 @@ Let's take a closer look:
 ```
 
 This means that we are starting a bidder and naming it superbidder, that is the name we'll use
-from now on to refer to that specific bidder.
+from now on to refer to that specific bidder. If you did your homework you know that when you 
+start a bidder, it sends it's configuration to the agent configuration service, and this later
+saves the configuration under agents/<bidder_name>_<process_id>. Well the bidder gateway 
+abstracts you from that. If you named it supperbidder you'll be able to access to it's configuration
+using that exact name.
 
 `
 ?executable=bidding_agent_exB=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
