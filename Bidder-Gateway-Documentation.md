@@ -76,8 +76,8 @@ So in order to start a bidder we need to invoke  start for a given bidder :
 
 ```bash
 $ curl "127.0.0.1:8080/v1/agents/superbidder/start?
-executable=bidding_agent_ex&N=supperbidder&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json" 
--d @/home/nemi/workspace/rtb/doc/stacks/rtbkit/modules/agent_configuration/config_test.js 
+executable=bidding_agent_ex&N=supperbidder&B=/path/to/rtbkit/sample.bootstrap.json" 
+-d @/path/to/config_test.js 
 -H "Content-Type: application/json"
 ```
 
@@ -97,14 +97,14 @@ using that exact name. **The only thing you need to do is to add the N key to th
 passed when executing the bidder
 
 ```bash
-?executable=bidding_agent_ex&N=supperbidder&B=/home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
+?executable=bidding_agent_ex&N=supperbidder&B=/path/to/rtbkit/sample.bootstrap.json
 ```
 
 This is the query string part of the request and it basically states which executable file to run and
 what parameters to use. So this would end up executing this :
 
 ```bash
-$ ./bidding_agent -N supperbidder -B /home/nemi/workspace/rtb/rtbkit/sample.bootstrap.json
+$ ./bidding_agent -N supperbidder -B /path/to/rtbkit/sample.bootstrap.json
 ```
 
 If you paid attention you'll notice that for each (key,value) pair at the query string we appended
@@ -115,15 +115,15 @@ If you paid attention you'll notice that for each (key,value) pair at the query 
 
 Finally :
 
-`
--d @/home/nemi/workspace/rtb/doc/stacks/rtbkit/modules/agent_configuration/config_test.js
-`
+```bash
+-d @/path/to/config_test.js
+```
 
 and
 
-`
+```bash
 -H "Content-Type: application/json
-`
+```
 
 This -d param tells curl to to append the data at file config_test.js to the request body and the -H adds
 the jsoncontent type header. This is important because we need to tell bottle, which is the underlying
