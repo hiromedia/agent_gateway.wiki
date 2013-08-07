@@ -23,6 +23,11 @@ GATEWAY_PORT=8080
 BASE_PATH=/home/nemi/workspace/rtb/rtbkit
 ```
 
+* AGENT_CONFIG_SERVER is where RTBKit's agent configuration service listens to http requests
+* GATEWAY_IP is the ip we are binding to
+* GATEWAY_PORT is the port we are binding to
+* BASE_PATH is RTBKit's base instalation path
+
 Time to run :
 
 ```bash
@@ -30,18 +35,15 @@ $ cd path/to/biddergateway/
 $ ./bidder_gateway.py sample.config
 ```
 
-If everything worked out you should see something like :
+If everything worked out you should see something like this:
 
 ```bash
 $ ./bidder_gateway.py sample.config 
 Bottle v0.11.6 server starting up (using WSGIRefServer())...
 Listening on http://192.168.10.152:8080/
 Hit Ctrl-C to quit.
+
 ```
-* AGENT_CONFIG_SERVER is where RTBKit's agent configuration service listens to http requests
-* GATEWAY_IP is the ip we are binding to
-* GATEWAY_PORT is the port we are binding to
-* BASE_PATH is RTBKit's base instalation path
 
 ### Extended API 
 
