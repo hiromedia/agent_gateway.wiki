@@ -3,6 +3,15 @@ and provides a RESTFul API that masks and extends the later's functionality. It'
 motivation is to provide an easy way to start and stop bidders through a web app. So, 
 what's easier than a RESTful API ?
 
+### Dependencies
+
+* Python 2.5+
+* Bottle 0.11 - http://bottlepy.org
+* RTBkit http://rtbkit.org/
+
+### Notes
+
+The following documentation assumes that you have RTBKit demo up and running
 ### Extended API 
 
 #### Start method
