@@ -104,7 +104,7 @@ This is the query string part of the request and it basically states which execu
 what parameters to use. So this would end up executing this :
 
 ```bash
-$ ./bidding_agent -N supperbidder -B /path/to/rtbkit/sample.bootstrap.json
+$ ./bidding_agent_ex -N supperbidder -B /path/to/rtbkit/sample.bootstrap.json
 ```
 
 If you paid attention you'll notice that for each (key,value) pair at the query string we appended
@@ -191,7 +191,7 @@ This way the bidder configuration is made available to the bidder.
 So this is what is actually executed :
 
 ```bash
-$ nohup ./bidding_agent -N supperbidder -B /path/to/rtbkit/sample.bootstrap.json -f .config/bidder_conf.json \
+$ nohup ./bidding_agent_ex -N supperbidder -B /path/to/rtbkit/sample.bootstrap.json -f .config/bidder_conf.json \
   > /path/to/rtbkit/logs/bidder_%d.%m.%Y_%H.%M.%S.log &
 ```
 
