@@ -72,7 +72,7 @@ So lets talk about this :
 
 ### Extended API 
 
-#### Start callback : /v1/agents/<bidder>/start
+#### Start callback : /v1/agents/\<bidder\>/start
 
 So in order to start a bidder we need to invoke  start for a given bidder :
 
