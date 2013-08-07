@@ -78,7 +78,7 @@ So in order to start a bidder we need to invoke  start for a given bidder :
 
 ```bash
 $ curl "127.0.0.1:8080/v1/agents/superbidder/start?
-executable=bidding_agent_ex&N=supperbidder&B=/path/to/rtbkit/sample.bootstrap.json" 
+executable=bidding_agent_ex&N=superbidder&B=/path/to/rtbkit/sample.bootstrap.json" 
 -d @/path/to/config_test.js 
 -H "Content-Type: application/json"
 ```
@@ -93,20 +93,20 @@ This means that we are starting a bidder and naming it superbidder, that is the 
 from now on to refer to that specific bidder. If you did your homework you know that when you 
 start a bidder, it sends it's configuration to the agent configuration service, and the later
 saves the configuration under agents/[bidder_name]_[process_id]. Well the bidder gateway 
-abstracts you from that. If you named it supperbidder you'll be able to access to it's configuration
+abstracts you from that. If you named it superbidder you'll be able to access to it's configuration
 using that exact name. **The only thing you need to do is to add the N key to the querystring**
 **and set it to the same name of the bidder you are starting.** This is causes the -N param to be
 passed when executing the bidder
 
 ```bash
-?executable=bidding_agent_ex&N=supperbidder&B=/path/to/rtbkit/sample.bootstrap.json
+?executable=bidding_agent_ex&N=superbidder&B=/path/to/rtbkit/sample.bootstrap.json
 ```
 
 This is the query string part of the request and it basically states which executable file to run and
 what parameters to use. So this would end up executing this :
 
 ```bash
-$ ./bidding_agent_ex -N supperbidder -B /path/to/rtbkit/sample.bootstrap.json
+$ ./bidding_agent_ex -N superbidder -B /path/to/rtbkit/sample.bootstrap.json
 ```
 
 If you paid attention you'll notice that for each (key,value) pair at the query string we appended
@@ -193,8 +193,8 @@ This way the bidder configuration is made available to the bidder.
 So this is what is actually executed :
 
 ```bash
-$ nohup ./bidding_agent_ex -N supperbidder -B /path/to/rtbkit/sample.bootstrap.json -f .config/bidder_conf.json \
-  > /path/to/rtbkit/logs/bidder_%d.%m.%Y_%H.%M.%S.log &
+$ nohup ./bidding_agent_ex -N superbidder -B /path/to/rtbkit/sample.bootstrap.json -f .config/bidder_conf.json \
+  > /path/to/rtbkit/logs/bidder_superbidder_%d.%m.%Y_%H.%M.%S.log &
 ```
 
 The reason for nohupping is that in case the bidder gateway crashes we still want our bidders to keep
@@ -225,7 +225,7 @@ $ kill -2 1234
 If you want to retrieve the status of a given agent :
 
 ```bash
-$ curl "127.0.0.1:8080/v1/agents/supperbidder/status"
+$ curl "127.0.0.1:8080/v1/agents/superbidder/status"
 ```
 **TODO:** the gateway should check if the pid actually exists and clean up otherwise. For now we just 
 check if the name is in the internal map.
