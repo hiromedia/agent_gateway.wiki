@@ -196,7 +196,9 @@ $ nohup ./bidding_agent_ex -N supperbidder -B /path/to/rtbkit/sample.bootstrap.j
 ```
 
 The reason for nohupping is that in case the bidder gateway crashes we still want our bidders to keep
-running.
+running. And that takes me to the bidder gateway crash resistant feature.
+
+####You shall not craaaaash!
 
 ### TODO
 
