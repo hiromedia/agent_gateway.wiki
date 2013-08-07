@@ -188,6 +188,12 @@ configuration. This is because when you request a 'bidder start' the gateway wil
 body into a file in the .config directory and the call the bidder with -f .config/bidder_conf.json.
 This way the bidder configuration is made available to the bidder. 
 
+So this is what is actually executed :
+
+```bash
+$ nohup ./bidding_agent -N supperbidder -B /path/to/rtbkit/sample.bootstrap.json -f .config/bidder_conf.json \
+  > /path/to/rtbkit/logs/bidder_%d.%m.%Y_%H.%M.%S.log &
+```
 ### TODO
 
 * Check if there are issues on the body when bottle parses json that contains escaped characters for regular expressions
