@@ -72,7 +72,7 @@ So lets talk about this :
 
 ### Extended API 
 
-#### Start callback : /v1/agents/\<bidder\>/start
+* #### Start callback : /v1/agents/\<bidder\>/start
 
 So in order to start a bidder we need to invoke  start for a given bidder :
 
@@ -206,7 +206,7 @@ all the information related to the bidders you previously launched. What happens
 start a bidder is that all the info including the process id are pickled (check out python pickle) 
 in the .bidders directory so that when restarted you can get all that info.
 
-#### Stop callback : /v1/agents/\<bidder\>/stop
+* #### Stop callback : /v1/agents/\<bidder\>/stop
 
 To stop a bidder we need to invoke the stop callback
 
