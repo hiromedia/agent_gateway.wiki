@@ -198,9 +198,11 @@ $ nohup ./bidding_agent_ex -N supperbidder -B /path/to/rtbkit/sample.bootstrap.j
 The reason for nohupping is that in case the bidder gateway crashes we still want our bidders to keep
 running. And that takes me to the bidder gateway crash resistant feature.
 
-#####You shall not craaaaash!
+#####You shall not craaaaash! (Gandalf style)
 Or maybe you shall . But if the gateway crashes you will be able to relaunch it and not loose
-all the information related to the bidders you previously launched
+all the information related to the bidders you previously launched. What happens when you 
+start a bidder is that all the info including the process id are pickled (check out python pickle) 
+in the .bidders directory so that when restarted you can get all that info.
 
 ### TODO
 
