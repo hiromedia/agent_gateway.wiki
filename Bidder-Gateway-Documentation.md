@@ -234,8 +234,8 @@ If you want to retrieve the status of a given agent :
 ```bash
 $ curl "127.0.0.1:8080/v1/agents/superbidder/status"
 ```
-**TODO:** the gateway should check if the pid actually exists and clean up otherwise. For now we just 
-check if the name is in the internal map.
+
+In case the bidder has aborted, it will clean up the internal state.
 
 ***
 
@@ -325,5 +325,4 @@ and got redirected to :
 * Document result codes
 * Troubleshooting guide
 * Check if there are issues on the body when bottle parses json that contains escaped characters for regular expressions
-* Check if processes are alive at regular intervals and cleanup otherwise
 * Integrate against wsgi so that the app can be used through a wsgi server
