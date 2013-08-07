@@ -122,12 +122,97 @@ Finally :
 and
 
 ```bash
--H "Content-Type: application/json
+-H "Content-Type: application/json"
 ```
 
-This -d param tells curl to to append the data at file config_test.js to the request body and the -H adds
+This -d param tells **curl** to to append the data at file config_test.js to the request body and the -H adds
 the jsoncontent type header. This is important because we need to tell bottle, which is the underlying
-microweb framework that the body is json so he can parse it.
+microweb framework, that the body is in json format so he can parse it.
+
+So, you might be wondering what this config_test.js has. It's the bidder configuration, ie :
+```javasript
+{
+    "account": ["nemi","ui"],
+    "bidControl" : {
+         "fixedBidCpmInMicros" : 5,
+         "type" : "RELAY"
+    },
+    "exchangeFilter": {
+        "include": ["rubicon"],
+        "exclude": []
+    },
+    "segmentFilter": {
+        "channels": {
+            "include": ["tech", "men", "guns"],
+            "exclude": ["porn"],
+            "applyToExchanges": {
+                "include" : ["rubicon"]
+            }
+        },
+        "languageFilter": {
+            "include": ["en","es_"],
+            "exclude": [],
+            "applyToExchanges": {
+                "include" : ["rubicon"]
+            }
+        },
+        "locationFilter": {
+            "include": ["argentina"],
+            "exclude": ["ia$"],
+            "applyToExchanges": {
+                "include" : ["rubicon"]
+            }
+        }
+    },
+    "augmentations": {
+        "frequency-cap-ex": {
+            "required": true,
+            "config": {
+                "maxPerDay": 10
+            },
+            "filters":{
+                "include":["pass-frequency-cap-ex"],
+                "exclude":[]
+            }
+        }
+    },
+    "hourOfWeekFilter":{
+        "hourlyBitmapSundayMidnightUtc":     "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "bidProbability": 0.1,
+    "maxInFlight": 10,
+    "minTimeAvailableMs": 50,
+    "externalId": 456,
+    "creatives": [{
+        "id": 1,
+        "name": "creativo1",
+        "width": 300,
+        "height": 250,
+        "providerConfig": {
+            "rubicon": {
+                "attributes": ["alcohol"],
+                "markup": "<tag saraza />",
+                "size_id": 33
+            }
+        }
+    },
+    {
+        "id": 2,
+        "name": "creativo2",
+        "width": 600,
+        "height": 800,
+        "providerConfig": {
+            "rubicon": {
+                "attributes": ["alcohol"],
+                "markup": "<tag saraza />",
+                "size_id": 34
+            }
+        }
+    }
+    ]
+}
+```
+ 
 
 ### TODO
 
