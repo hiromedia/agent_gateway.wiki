@@ -13,7 +13,7 @@ what's easier than a RESTful API ?
 
 The following documentation assumes that you have RTBKit demo up and running.
 The first thing you need to do is to configure some paths, IPs and ports. So
-open the sample.config file :
+open the sample.config file and edit :
 
 ```
 [global]
@@ -22,6 +22,12 @@ GATEWAY_IP=192.168.10.152
 GATEWAY_PORT=8080
 BASE_PATH=/home/nemi/workspace/rtb/rtbkit
 ```
+
+* AGENT_CONFIG_SERVER is where RTBKit's agent configuration service listens to http requests
+* GATEWAY_IP is the ip we are binding to
+* GATEWAY_PORT is the port we are binding to
+* BASE_PATH is RTBKit's base instalation path
+
 ### Extended API 
 
 #### Start method
