@@ -220,13 +220,16 @@ the sends the signal to the bidder like this :
 $ kill -2 1234
 ```
 
-#### Status callback : /v1/agents/<bidder>/status
+#### Status callback : /v1/agents/\<bidder\>/status
 
 If you want to retrieve the status of a given agent :
 
 ```bash
 $ curl "127.0.0.1:8080/v1/agents/supperbidder/status"
 ```
+**TODO:** the gateway should check if the pid actually exists and clean up otherwise. For now we just 
+check if the name is in the internal map.
+
 
 ### TODO
 
