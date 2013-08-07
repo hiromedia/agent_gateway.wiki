@@ -194,6 +194,10 @@ So this is what is actually executed :
 $ nohup ./bidding_agent -N supperbidder -B /path/to/rtbkit/sample.bootstrap.json -f .config/bidder_conf.json \
   > /path/to/rtbkit/logs/bidder_%d.%m.%Y_%H.%M.%S.log &
 ```
+
+The reason for nohupping is that in case the bidder gateway crashes we still want our bidders to keep
+running.
+
 ### TODO
 
 * Check if there are issues on the body when bottle parses json that contains escaped characters for regular expressions
