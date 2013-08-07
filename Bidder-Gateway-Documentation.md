@@ -63,6 +63,11 @@ drwxrwxr-x 8 nemi nemi 4096 Aug  6 16:37 .git
 ```
 
 So lets talk about this :
+
+* bidder_gateway.log is the log file for the application
+* .bidders is a hidden directory that contains a pickle file for each started bidder (we'll get to that later)
+* .config is a hidden directory that contains a json file with the bidder's configuration (we'll get to that later too)
+ 
 ### Extended API 
 
 #### Start method
