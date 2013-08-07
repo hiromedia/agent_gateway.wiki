@@ -45,6 +45,24 @@ Hit Ctrl-C to quit.
 
 ```
 
+Now listing all hidden files in that directory should show you this :
+
+```bash
+$ ls -la
+total 44
+drwxr-xr-x 6 nemi nemi 4096 Aug  6 16:36 .
+drwxrwxr-x 6 nemi nemi 4096 Aug  6 15:01 ..
+-rw-rw-r-- 1 nemi nemi 4196 Aug  7 09:23 bidder_gateway.log
+-rwxrwxr-x 1 nemi nemi  134 Aug  6 16:17 bidder_gateway.py
+drwxrwxr-x 2 nemi nemi 4096 Aug  7 09:23 biddergw
+drwxrwxr-x 2 nemi nemi 4096 Aug  6 16:32 .bidders
+drwxrwxr-x 2 nemi nemi 4096 Aug  6 16:24 .config
+drwxrwxr-x 8 nemi nemi 4096 Aug  6 16:37 .git
+-rw-rw-r-- 1 nemi nemi   30 Aug  6 16:36 .gitignore
+-rw-rw-r-- 1 nemi nemi  137 Aug  6 16:19 sample.config
+```
+
+So lets talk about this :
 ### Extended API 
 
 #### Start method
