@@ -293,6 +293,19 @@ curl -L -v 127.0.0.1:8080/v1/agents/superbidder/config
 * Connection #0 to host 127.0.0.1 left intact
 * Closing connection #0
 ```
+
+So as you can see yo requested :
+
+```
+127.0.0.1:8080/v1/agents/supperbidder/config
+```
+
+and got redirected to :
+
+```
+127.0.0.1:9986/v1/agents/supperbidder_1234/config
+```
+
 ### TODO
 
 * Document result codes
