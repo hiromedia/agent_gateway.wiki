@@ -184,6 +184,17 @@ So, you might be wondering what this config_test.js has. It's the bidder configu
 }
 ```
  
+Actually this is what really gets executed :
+
+```bash
+$ nohup ./bidding_agent_ex -N superbidder -B /path/to/rtbkit/sample.bootstrap.json -f .config/bidder_conf.json \
+  > /path/to/rtbkit/logs/bidder_superbidder_%d.%m.%Y_%H.%M.%S.log &
+```
+
+The reason for nohupping is that in case the bidder gateway crashes we still want our bidders to keep
+running.
+
+
 ### The protocol between a bidder and the bidder gateway
 
 * Bidder must provide a -f option as a CLI parameter that takes the name of a file with the json 
@@ -210,18 +221,7 @@ matches the following regular expression :
 
 ```regex
 'pid:(?P<pid>\d+)'
-```
-
-
-This is what is actually executed :
-
-```bash
-$ nohup ./bidding_agent_ex -N superbidder -B /path/to/rtbkit/sample.bootstrap.json -f .config/bidder_conf.json \
-  > /path/to/rtbkit/logs/bidder_superbidder_%d.%m.%Y_%H.%M.%S.log &
-```
-
-The reason for nohupping is that in case the bidder gateway crashes we still want our bidders to keep
-running. And that takes me to the bidder gateway crash resistant feature.
+``` 
 
 #####You shall not craaaaash! (Gandalf style)
 Or maybe you shall . But if the gateway crashes you will be able to relaunch it and not loose
