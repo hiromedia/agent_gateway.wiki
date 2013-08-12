@@ -214,13 +214,10 @@ proc = subprocess.Popen(
             cwd=exec_base_path,        
             shell=True, 
             close_fds=True,
-            stdout=log_file
+            stdout=log_file)
 ```
 is the nohup pid, not the actual bidder process pid. That is way the bidder gateway looks for a line that
-matches the following regular expression :
-```bash
-'pid:(?P<pid>\d+)'
-``` 
+matches the following regular expression : ***pid:(?P\<pid\>\d+)***
 
 #####You shall not craaaaash! (Gandalf style)
 Or maybe you shall . But if the gateway crashes you will be able to relaunch it and not loose
