@@ -218,8 +218,7 @@ proc = subprocess.Popen(
 ```
 is the nohup pid, not the actual bidder process pid. That is way the bidder gateway looks for a line that
 matches the following regular expression :
-
-```regex
+```bash
 'pid:(?P<pid>\d+)'
 ``` 
 
