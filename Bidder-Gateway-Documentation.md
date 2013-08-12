@@ -184,15 +184,35 @@ So, you might be wondering what this config_test.js has. It's the bidder configu
 }
 ```
  
-**Pay attention** : The only protocol between the gateway and the bidder is that the executed bidder
-**MUST** provide a -f option as a CLI parameter that takes the name of a file with the json 
+### The protocol between a bidder and the bidder gateway
+
+* Bidder must provide a -f option as a CLI parameter that takes the name of a file with the json 
 configuration. This is because when you request a 'bidder start' the gateway will save the json
 body into a file in the .config directory and the call the bidder with -f .config/bidder_conf.json.
-This way the bidder configuration is made available to the bidder. The second thing is that the bidder
-**MUST** print it's process id to std::out or std::err in the following format as soon as it starts:
+This way the bidder configuration is made available to the bidder. 
+* The second thing is that the bidder **MUST** print it's process id to std::out or std::err in the following format as soon as it starts:
 
 ```bash
 pid:1234
+```
+
+This is needed because the process is nohup'ed and thus the process id that the python receives when
+executing : 
+
+```python
+proc = subprocess.Popen(
+            ' '.join(exe), 
+            cwd=exec_base_path,        
+            shell=True, 
+            close_fds=True,
+            stdout=log_file
+```
+
+is the nohup pid, not the actual bidder process pid. That is way the bidder gateway looks for a line that
+matches the following regular expression :
+
+```regex
+'pid:(?P<pid>\d+)'
 ```
 
 Where 1234 is the process id. This way the gateway can get the bidder pid and map it internally.
