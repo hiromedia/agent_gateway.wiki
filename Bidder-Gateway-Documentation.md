@@ -191,14 +191,12 @@ configuration. This is because when you request a 'bidder start' the gateway wil
 body into a file in the .config directory and the call the bidder with -f .config/bidder_conf.json.
 This way the bidder configuration is made available to the bidder. 
 * The second thing is that the bidder **MUST** print it's process id to std::out or std::err in the following format as soon as it starts:
-
 ```bash
 pid:1234
 ```
-
+where 1234 is the process id. This way the gateway can get the bidder pid and map it internally.
 This is needed because the process is nohup'ed and thus the process id that the python receives when
 executing : 
-
 ```python
 proc = subprocess.Popen(
             ' '.join(exe), 
@@ -207,7 +205,6 @@ proc = subprocess.Popen(
             close_fds=True,
             stdout=log_file
 ```
-
 is the nohup pid, not the actual bidder process pid. That is way the bidder gateway looks for a line that
 matches the following regular expression :
 
@@ -215,7 +212,6 @@ matches the following regular expression :
 'pid:(?P<pid>\d+)'
 ```
 
-Where 1234 is the process id. This way the gateway can get the bidder pid and map it internally.
 
 This is what is actually executed :
 
