@@ -219,11 +219,29 @@ proc = subprocess.Popen(
 is the nohup pid, not the actual agent process pid. That is way the agent gateway looks for a line that
 matches the following regular expression : ***pid:(?P\<pid\>\d+)***
 
+### Result codes
+
+Each request that is answered by the Agent Gateway that contains a body is of JSON type
+and follows the format :
+
+```json
+{
+    'resultCode'        :    1,
+    'resultDescription' :   'a descrption'
+}
+```
+
+json result code | json description | HTTP result code
+-----------------|------------------|-----------------
+0                | ok               | 200
+
+
 #####You shall not craaaaash! (Gandalf style)
 Or maybe you shall . But if the gateway crashes you will be able to relaunch it and not loose
 all the information related to the agents you previously launched. What happens when you 
 start a agent is that all the info including the process id are pickled (check out python pickle) 
-in the .agents directory so that when restarted you can get all that info.
+in the .bidders directory so that when restarted you can get all that info.
+
 
 #### Stop callback : /v1/agents/\<agent\>/stop (POST)
 
