@@ -1,6 +1,6 @@
-The Bidder Gateway is a service that sits in front of https://github.com/rtbkit 's Agent Configuration Service 
+The Agent Gateway is a service that sits in front of https://github.com/rtbkit 's Agent Configuration Service 
 and provides a RESTFul API that masks and extends the later's functionality. It's core 
-motivation is to provide an easy way to start and stop bidders through a web app. So, 
+motivation is to provide an easy way to start and stop agents through a web app. So, 
 what's easier than a RESTful API ?
 
 ### Dependencies
@@ -31,14 +31,14 @@ BASE_PATH=/home/nemi/workspace/rtb/rtbkit
 Time to run :
 
 ```bash
-$ cd path/to/biddergateway/
-$ ./bidder_gateway.py sample.config
+$ cd path/to/agent_gateway/
+$ ./agent_gateway.py sample.config
 ```
 
 If everything worked out you should see something like this:
 
 ```bash
-$ ./bidder_gateway.py sample.config 
+$ ./agent_gateway.py sample.config 
 Bottle v0.11.6 server starting up (using WSGIRefServer())...
 Listening on http://192.168.10.152:8080/
 Hit Ctrl-C to quit.
@@ -52,10 +52,10 @@ $ ls -la
 total 44
 drwxr-xr-x 6 nemi nemi 4096 Aug  6 16:36 .
 drwxrwxr-x 6 nemi nemi 4096 Aug  6 15:01 ..
--rw-rw-r-- 1 nemi nemi 4196 Aug  7 09:23 bidder_gateway.log
--rwxrwxr-x 1 nemi nemi  134 Aug  6 16:17 bidder_gateway.py
-drwxrwxr-x 2 nemi nemi 4096 Aug  7 09:23 biddergw
-drwxrwxr-x 2 nemi nemi 4096 Aug  6 16:32 .bidders
+-rw-rw-r-- 1 nemi nemi 4196 Aug  7 09:23 agent_gateway.log
+-rwxrwxr-x 1 nemi nemi  134 Aug  6 16:17 agent_gateway.py
+drwxrwxr-x 2 nemi nemi 4096 Aug  7 09:23 agentgw
+drwxrwxr-x 2 nemi nemi 4096 Aug  6 16:32 .agents
 drwxrwxr-x 2 nemi nemi 4096 Aug  6 16:24 .config
 drwxrwxr-x 8 nemi nemi 4096 Aug  6 16:37 .git
 -rw-rw-r-- 1 nemi nemi   30 Aug  6 16:36 .gitignore
@@ -64,21 +64,21 @@ drwxrwxr-x 8 nemi nemi 4096 Aug  6 16:37 .git
 
 So lets talk about this :
 
-* bidder_gateway.log is the log file for the application
-* .bidders is a hidden directory that contains a pickle file for each started bidder (we'll get to that later)
-* .config is a hidden directory that contains a json file with the bidder's configuration (we'll get to that later too)
+* agent_gateway.log is the log file for the application
+* .agents is a hidden directory that contains a pickle file for each started agent (we'll get to that later)
+* .config is a hidden directory that contains a json file with the agent's configuration (we'll get to that later too)
  
 ***
 
 ### Extended API 
 
-#### Start callback : /v1/agents/\<bidder\>/start (POST)
+#### Start callback : /v1/agents/\<agent\>/start (POST)
 
-So in order to start a bidder we need to invoke  start for a given bidder :
+So in order to start a agent we need to invoke  start for a given agent :
 
 ```bash
-$ curl "127.0.0.1:8080/v1/agents/superbidder/start?
-executable=bidding_agent_ex&N=superbidder&B=/path/to/rtbkit/sample.bootstrap.json" 
+$ curl "127.0.0.1:8080/v1/agents/superagent/start?
+executable=bidding_agent_ex&N=superagent&B=/path/to/rtbkit/sample.bootstrap.json" 
 -d @/path/to/config_test.js 
 -H "Content-Type: application/json"
 ```
@@ -86,34 +86,34 @@ executable=bidding_agent_ex&N=superbidder&B=/path/to/rtbkit/sample.bootstrap.jso
 Let's take a closer look:
 
 ```bash
-127.0.0.1:8080/v1/agents/superbidder/start
+127.0.0.1:8080/v1/agents/superagent/start
 ```
 
-This means that we are starting a bidder and naming it superbidder, that is the name we'll use
-from now on to refer to that specific bidder. If you did your homework you know that when you 
-start a bidder, it sends it's configuration to the agent configuration service, and the later
-saves the configuration under agents/[bidder_name]_[process_id]. Well the bidder gateway 
-abstracts you from that. If you named it superbidder you'll be able to access to it's configuration
+This means that we are starting a agent and naming it superagent, that is the name we'll use
+from now on to refer to that specific agent. If you did your homework you know that when you 
+start a agent, it sends it's configuration to the agent configuration service, and the later
+saves the configuration under agents/[agent_name]_[process_id]. Well the agent gateway 
+abstracts you from that. If you named it superagent you'll be able to access to it's configuration
 using that exact name. **The only thing you need to do is to add the N key to the querystring**
-**and set it to the same name of the bidder you are starting.** This is causes the -N param to be
-passed when executing the bidder
+**and set it to the same name of the agent you are starting.** This is causes the -N param to be
+passed when executing the agent
 
 ```bash
-?executable=bidding_agent_ex&N=superbidder&B=/path/to/rtbkit/sample.bootstrap.json
+?executable=bidding_agent_ex&N=superagent&B=/path/to/rtbkit/sample.bootstrap.json
 ```
 
 This is the query string part of the request and it basically states which executable file to run and
 what parameters to use. So this would end up executing this :
 
 ```bash
-$ ./bidding_agent_ex -N superbidder -B /path/to/rtbkit/sample.bootstrap.json
+$ ./bidding_agent_ex -N superagent -B /path/to/rtbkit/sample.bootstrap.json
 ```
 
 If you paid attention you'll notice that for each (key,value) pair at the query string we appended
 -key value to the command line. This has some consequences :
 
-* You can pass as many parameters as you like to your bidder, you only need to add them to the querystring
-* Every parameter at bidder needs to be parsed like -param value. Since RTBKit uses boost::program_options this is free.  
+* You can pass as many parameters as you like to your agent, you only need to add them to the querystring
+* Every parameter at agent needs to be parsed like -param value. Since RTBKit uses boost::program_options this is free.  
 
 Finally :
 
@@ -131,7 +131,7 @@ This -d param tells **curl** to to append the data at file config_test.js to the
 the jsoncontent type header. This is important because we need to tell bottle, which is the underlying
 microweb framework, that the body is in json format so he can parse it.
 
-So, you might be wondering what this config_test.js has. It's the bidder configuration, ie :
+So, you might be wondering what this config_test.js has. It's the agent configuration, ie :
 ```json
 {
     "account": ["nemi","saturno"],
@@ -187,25 +187,25 @@ So, you might be wondering what this config_test.js has. It's the bidder configu
 Actually this is what really gets executed :
 
 ```bash
-$ nohup ./bidding_agent_ex -N superbidder -B /path/to/rtbkit/sample.bootstrap.json -f .config/bidder_conf.json \
-  > /path/to/rtbkit/logs/bidder_superbidder_%d.%m.%Y_%H.%M.%S.log &
+$ nohup ./bidding_agent_ex -N superagent -B /path/to/rtbkit/sample.bootstrap.json -f .config/agent_conf.json \
+  > /path/to/rtbkit/logs/agent_superagent_%d.%m.%Y_%H.%M.%S.log &
 ```
 
-The reason for nohupping is that in case the bidder gateway crashes we still want our bidders to keep
+The reason for nohupping is that in case the agent gateway crashes we still want our agents to keep
 running.
 
 
-### The protocol between a bidder and the bidder gateway
+### The protocol between a agent and the agent gateway
 
-* Bidder must provide a -f option as a CLI parameter that takes the name of a file with the json 
-configuration. This is because when you request a 'bidder start' the gateway will save the json
-body into a file in the .config directory and the call the bidder with -f .config/bidder_conf.json.
-This way the bidder configuration is made available to the bidder. 
-* The second thing is that the bidder **MUST** print it's process id to std::out or std::err in the following format as soon as it starts:
+* agent must provide a -f option as a CLI parameter that takes the name of a file with the json 
+configuration. This is because when you request a 'agent start' the gateway will save the json
+body into a file in the .config directory and the call the agent with -f .config/agent_conf.json.
+This way the agent configuration is made available to the agent. 
+* The second thing is that the agent **MUST** print it's process id to std::out or std::err in the following format as soon as it starts:
 ```bash
 pid:1234
 ```
-where 1234 is the process id. This way the gateway can get the bidder pid and map it internally.
+where 1234 is the process id. This way the gateway can get the agent pid and map it internally.
 This is needed because the process is nohup'ed and thus the process id that the python receives when
 executing : 
 ```python
@@ -216,38 +216,38 @@ proc = subprocess.Popen(
             close_fds=True,
             stdout=log_file)
 ```
-is the nohup pid, not the actual bidder process pid. That is way the bidder gateway looks for a line that
+is the nohup pid, not the actual agent process pid. That is way the agent gateway looks for a line that
 matches the following regular expression : ***pid:(?P\<pid\>\d+)***
 
 #####You shall not craaaaash! (Gandalf style)
 Or maybe you shall . But if the gateway crashes you will be able to relaunch it and not loose
-all the information related to the bidders you previously launched. What happens when you 
-start a bidder is that all the info including the process id are pickled (check out python pickle) 
-in the .bidders directory so that when restarted you can get all that info.
+all the information related to the agents you previously launched. What happens when you 
+start a agent is that all the info including the process id are pickled (check out python pickle) 
+in the .agents directory so that when restarted you can get all that info.
 
-#### Stop callback : /v1/agents/\<bidder\>/stop (POST)
+#### Stop callback : /v1/agents/\<agent\>/stop (POST)
 
-To stop a bidder we need to invoke the stop callback
+To stop a agent we need to invoke the stop callback
 
 ```bash
-$ curl "127.0.0.1:8080/v1/agents/superbidder/stop?signal=2"
+$ curl "127.0.0.1:8080/v1/agents/superagent/stop?signal=2"
 ```
 What happens behind is that the gateway maps the name to a process id, let's say 1234, and
-the sends the signal to the bidder like this :
+the sends the signal to the agent like this :
 
 ```bash
 $ kill -2 1234
 ```
 
-#### Status callback : /v1/agents/\<bidder\>/status (GET)
+#### Status callback : /v1/agents/\<agent\>/status (GET)
 
 If you want to retrieve the status of a given agent :
 
 ```bash
-$ curl "127.0.0.1:8080/v1/agents/superbidder/status"
+$ curl "127.0.0.1:8080/v1/agents/superagent/status"
 ```
 
-In case the bidder has aborted, it will clean up the internal state.
+In case the agent has aborted, it will clean up the internal state.
 
 ***
 
@@ -257,12 +257,12 @@ As the header says, for all the AGS callbacks you get a 302 response with the ur
 the RTBKit's internal name representation. Ie:
 
 ```bash
-curl -L -v 127.0.0.1:8080/v1/agents/superbidder/config
+curl -L -v 127.0.0.1:8080/v1/agents/superagent/config
 * About to connect() to 127.0.0.1 port 8080 (#0)
 *   Trying 127.0.0.1...
 * connected
 * Connected to 127.0.0.1 (127.0.0.1) port 8080 (#0)
-> GET /v1/agents/superbidder/config HTTP/1.1
+> GET /v1/agents/superagent/config HTTP/1.1
 > User-Agent: curl/7.27.0-DEV
 > Host: 127.0.0.1:8080
 > Accept: */*
@@ -272,16 +272,16 @@ curl -L -v 127.0.0.1:8080/v1/agents/superbidder/config
 < Date: Wed, 07 Aug 2013 17:20:06 GMT
 < Server: WSGIServer/0.1 Python/2.7.3
 < Content-Length: 0
-< Location: http://127.0.0.1:9986/v1/agents/superbidder_1234/config
+< Location: http://127.0.0.1:9986/v1/agents/superagent_1234/config
 < Content-Type: text/html; charset=UTF-8
 < 
 * Closing connection #0
-* Issue another request to this URL: 'http://127.0.0.1:9986/v1/agents/superbidder_1234/config'
+* Issue another request to this URL: 'http://127.0.0.1:9986/v1/agents/superagent_1234/config'
 * About to connect() to 127.0.0.1 port 9986 (#0)
 *   Trying 127.0.0.1...
 * connected
 * Connected to 127.0.0.1 (127.0.0.1) port 9986 (#0)
-> GET /v1/agents/superbidder_1234/config HTTP/1.0
+> GET /v1/agents/superagent_1234/config HTTP/1.0
 > User-Agent: curl/7.27.0-DEV
 > Host: 127.0.0.1:9986
 > Accept: */*
@@ -316,13 +316,13 @@ curl -L -v 127.0.0.1:8080/v1/agents/superbidder/config
 So as you can see you requested :
 
 ```
-127.0.0.1:8080/v1/agents/superbidder/config
+127.0.0.1:8080/v1/agents/superagent/config
 ```
 
 and got redirected to :
 
 ```
-127.0.0.1:9986/v1/agents/superbidder_1234/config
+127.0.0.1:9986/v1/agents/superagent_1234/config
 ```
 
 #### Redirect callback list
