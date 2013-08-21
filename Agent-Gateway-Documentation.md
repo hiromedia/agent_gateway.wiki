@@ -241,6 +241,7 @@ json result code | json description               | HTTP result code
 5                | process id lost                | 500
 6                | unable to create config file   | 500
 
+* 0 : success
 * 1 : an agent with that name is already running
 * 2 : we failed to pickle the process configuration
 * 3 : something went wrong when executing
