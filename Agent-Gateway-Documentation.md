@@ -226,14 +226,21 @@ and follows the format :
 
 ```json
 {
-    'resultCode'        :    1,
-    'resultDescription' :   'a descrption'
+    "resultCode"        :    1,
+    "resultDescription" :   "a descrption"
 }
 ```
 
-json result code | json description | HTTP result code
------------------|------------------|-----------------
-0                | ok               | 200
+json result code | json description               | HTTP result code
+-----------------|--------------------------------|-----------------
+0                | ok                             | 200
+1                | agent already started          | 500
+2                | unable to pickle configuration | 500
+3                | error executing agent          | 500
+4                | unable to find pid             | 500
+5                | process id lost                | 500
+6                | unable to create config file   | 500
+
 
 
 #####You shall not craaaaash! (Gandalf style)
