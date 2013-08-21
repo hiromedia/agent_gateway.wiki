@@ -241,7 +241,12 @@ json result code | json description               | HTTP result code
 5                | process id lost                | 500
 6                | unable to create config file   | 500
 
-
+* 1 : an agent with that name is already running
+* 2 : we failed to pickle the process configuration
+* 3 : something went wrong when executing
+* 4 : unable to read the pid from the log file check out : https://github.com/USMediaConsulting/agent_gateway/wiki/Agent-Gateway-Documentation#the-protocol-between-a-agent-and-the-agent-gateway
+* 5 : the process started but aborted in less than one second, yhis usually happens when the json is not correct
+* 6 : unable to create the file that saves the json body
 
 #####You shall not craaaaash! (Gandalf style)
 Or maybe you shall . But if the gateway crashes you will be able to relaunch it and not loose
