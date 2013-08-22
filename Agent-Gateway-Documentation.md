@@ -294,6 +294,18 @@ $ curl "127.0.0.1:8080/v1/agents/superagent/status"
 
 In case the agent has aborted, it will clean up the internal state.
 
+##### Result codes
+
+json result code | json description               | HTTP result code
+-----------------|--------------------------------|-----------------
+0                | up                             | 200
+1                | down                           | 404
+2                | process id lost                | 500
+
+* 0 : the agent is up and running
+* 1 : the agent is unknown
+* 2 : the agent is known but is down and will be deleted from the internal mapping
+
 ***
 
 ### Agent Configuration Service (AGS) API redirects
@@ -379,7 +391,6 @@ and got redirected to :
 
 ### TODO
 
-* Document result codes
 * Troubleshooting guide
 * Check if there are issues on the body when bottle parses json that contains escaped characters for regular expressions
 * Integrate against wsgi so that the app can be used through a wsgi server
