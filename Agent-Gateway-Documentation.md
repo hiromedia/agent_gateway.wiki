@@ -399,9 +399,6 @@ json result code | json description               | HTTP result code
 -----------------|--------------------------------|-----------------
 1                | unable to map                  | 404
 
-* 0 : the agent is up and running
-* 1 : the agent is unknown
-* 2 : the agent is known but is down and will be deleted from the internal mapping
 
 ### TODO
 
