@@ -389,6 +389,20 @@ and got redirected to :
 * /v1/agents/\<name\>/heartbeat (POST)
 * /v1/agents/all (GET)
 
+##### Result codes
+
+When replying with a 302 no body will be included, otherwise if the
+agent gateway is unable to map the id into the internal RTBKit id
+it will reply with a 404 with a JSON body as the stop method.
+
+json result code | json description               | HTTP result code
+-----------------|--------------------------------|-----------------
+1                | unable to map                  | 404
+
+* 0 : the agent is up and running
+* 1 : the agent is unknown
+* 2 : the agent is known but is down and will be deleted from the internal mapping
+
 ### TODO
 
 * Troubleshooting guide
