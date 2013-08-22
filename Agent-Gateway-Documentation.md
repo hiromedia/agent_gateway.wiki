@@ -219,7 +219,7 @@ proc = subprocess.Popen(
 is the nohup pid, not the actual agent process pid. That is way the agent gateway looks for a line that
 matches the following regular expression : ***pid:(?P\<pid\>\d+)***
 
-### Result codes
+##### Result codes
 
 Each request that is answered by the Agent Gateway that contains a body is of JSON type
 and follows the format :
@@ -246,7 +246,7 @@ json result code | json description               | HTTP result code
 * 2 : we failed to pickle the process configuration
 * 3 : something went wrong when executing
 * 4 : unable to read the pid from the log file check out : https://github.com/USMediaConsulting/agent_gateway/wiki/Agent-Gateway-Documentation#the-protocol-between-a-agent-and-the-agent-gateway
-* 5 : the process started but aborted in less than one second, yhis usually happens when the json is not correct
+* 5 : the process started but aborted in less than one second, this usually happens when the json is not correct
 * 6 : unable to create the file that saves the json body
 
 #####You shall not craaaaash! (Gandalf style)
@@ -269,6 +269,20 @@ the sends the signal to the agent like this :
 ```bash
 $ kill -2 1234
 ```
+
+##### Result codes
+
+json result code | json description               | HTTP result code
+-----------------|--------------------------------|-----------------
+0                | ok                             | 200
+1                | bidder not running             | 404
+2                | unable to kill process         | 500
+3                | unable to delete pickled  data | 500
+
+* 0 : success
+* 1 : the bidder bidder is unknown
+* 2 : failed to send the signal to the process
+* 3 : the pickled configuration for the process could not be deleted
 
 #### Status callback : /v1/agents/\<agent\>/status (GET)
 
