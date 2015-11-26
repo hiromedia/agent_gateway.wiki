@@ -261,7 +261,7 @@ in the .bidders directory so that when restarted you can get all that info.
 To stop a agent we need to invoke the stop callback
 
 ```bash
-$ curl "127.0.0.1:8080/v1/agents/superagent/stop?signal=2" -d "{}"
+$ curl "127.0.0.1:8080/v1/agents/superagent/stop?signal=15" -d "{}"
 ```
 What happens behind is that the gateway maps the name to a process id, let's say 1234, and
 the sends the signal to the agent like this :
