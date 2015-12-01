@@ -267,7 +267,7 @@ What happens behind is that the gateway maps the name to a process id, let's say
 the sends the signal to the agent like this :
 
 ```bash
-$ kill -2 1234
+$ kill -15 1234
 ```
 
 ##### Result codes
