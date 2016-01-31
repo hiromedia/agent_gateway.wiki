@@ -14,7 +14,7 @@ what's easier than a RESTful API ?
 The following documentation assumes that you have RTBKit demo up and running.
 The first thing you need to do is to configure some paths, IPs and ports. 
 
-### References for example
+- Reference server
 
 <tt>Server: openrtb-usor.hiro.tv</tt>
 
