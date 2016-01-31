@@ -12,15 +12,20 @@ what's easier than a RESTful API ?
 ### Run it!
 
 The following documentation assumes that you have RTBKit demo up and running.
-The first thing you need to do is to configure some paths, IPs and ports. So
-open the sample.config file and edit :
+The first thing you need to do is to configure some paths, IPs and ports. 
+
+### References for example
+
+<tt>Server: openrtb-usor.hiro.tv</tt>
+
+So open the /home/rtbkit/prod/rtb/configs/agent_gateway.config file and edit :
 
 ```
 [global]
-AGENT_CONFIG_SERVER=http://127.0.0.1:9986
-GATEWAY_IP=127.0.0.1
-GATEWAY_PORT=8080
-BASE_PATH=/home/nemi/workspace/rtb/rtbkit
+AGENT_CONFIG_SERVER=http://openrtb-usor.hiro.tv:9986
+GATEWAY_IP=0.0.0.0
+GATEWAY_PORT=9988
+BASE_PATH=/home/rtbkit/prod/rtb
 ```
 
 * AGENT_CONFIG_SERVER is where RTBKit's agent configuration service listens to http requests
@@ -31,20 +36,23 @@ BASE_PATH=/home/nemi/workspace/rtb/rtbkit
 Time to run :
 
 ```bash
-$ cd path/to/agent_gateway/
-$ ./agent_gateway.py sample.config
+$ cd /home/rtbkit/workspace/agent_gateway/
+$ ./agent_gateway.py /home/rtbkit/prod/rtb/configs/agent_gateway.config
 ```
 
 If everything worked out you should see something like this:
 
 ```bash
-$ ./agent_gateway.py sample.config 
+$ ./agent_gateway.py /home/rtbkit/prod/rtb/configs/agent_gateway.config 
 Bottle v0.11.6 server starting up (using WSGIRefServer())...
-Listening on http://192.168.10.152:8080/
+Listening on http://openrtb-usor.hiro.tv:9988/
 Hit Ctrl-C to quit.
 
 ```
-
+```bash
+logs:
+ls -ltr /home/rtbkit/prod/rtb/logs/
+```
 Now listing all hidden files in that directory should show you this :
 
 ```bash
